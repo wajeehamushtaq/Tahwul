@@ -8,7 +8,10 @@ import {
   PieChart, 
   Users,
   TrendingUp,
-  Clock
+  ListChecks,
+  CheckCircle2,
+  Files,
+  Upload
 } from 'lucide-react';
 import { TimelineEvent, StatItem, PerspectiveItem, Evidence, Comment, Activity } from './types';
 
@@ -31,12 +34,12 @@ export const TIMELINE: TimelineEvent[] = [
 ];
 
 export const DASHBOARD_STATS: StatItem[] = [
-  { label: 'Overall Progress', value: '78.65%', icon: 'TrendingUp', color: 'text-rose-500' },
-  { label: 'Total Criteria', value: 95, icon: 'FileText', color: 'text-rose-500' },
-  { label: 'Completed Criteria', value: 52, icon: 'FileText', color: 'text-rose-500' },
-  { label: 'Evidence Documents', value: 386, icon: 'FileCheck', color: 'text-rose-500' },
+  { label: 'Overall Progress', value: '78%', icon: 'TrendingUp', color: 'text-rose-500' },
+  { label: 'Total Criteria', value: 95, icon: 'ListChecks', color: 'text-rose-500' },
+  { label: 'Completed Criteria', value: 52, icon: 'CheckCircle2', color: 'text-rose-500' },
+  { label: 'Evidence Documents', value: 386, icon: 'Files', color: 'text-rose-500' },
   { label: 'Evidence (Completed)', value: 302, icon: 'FileCheck', color: 'text-rose-500' },
-  { label: 'Uploaded To DGA', value: 258, icon: 'Clock', color: 'text-rose-500' },
+  { label: 'Uploaded To DGA', value: 258, icon: 'Upload', color: 'text-rose-500' },
 ];
 
 export const PERSPECTIVES: PerspectiveItem[] = [

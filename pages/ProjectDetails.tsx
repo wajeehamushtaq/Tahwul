@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { ArrowLeft, MessageSquare, Send, ChevronUp, ChevronDown } from 'lucide-react';
+import StatCard from '../components/StatCard';
 import { StatItem, Status } from '../types';
 import { EVIDENCE_LIST, COMMENTS, ACTIVITIES } from '../constants';
 
@@ -8,10 +9,10 @@ const ProjectDetails: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'overview' | 'evidence'>('overview');
 
   const stats: StatItem[] = [
-    { label: 'Total Evidence', value: 4, icon: 'FileText', color: 'text-rose-500' },
-    { label: 'Under Review Evidence', value: 3, icon: 'FileText', color: 'text-rose-500' },
-    { label: 'In Progress Evidence', value: 2, icon: 'FileText', color: 'text-rose-500' },
-    { label: 'Completed Evidence', value: 1, icon: 'FileText', color: 'text-rose-500' },
+    { label: 'Total Evidence', value: 4, icon: 'Files', color: 'text-rose-500' },
+    { label: 'Under Review Evidence', value: 3, icon: 'Timer', color: 'text-amber-500' },
+    { label: 'In Progress Evidence', value: 2, icon: 'Loader2', color: 'text-sky-500' },
+    { label: 'Completed Evidence', value: 1, icon: 'FileCheck', color: 'text-emerald-500' },
   ];
 
   const getStatusStyle = (status: Status) => {
@@ -72,17 +73,7 @@ const ProjectDetails: React.FC = () => {
       {/* Stats Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((stat, i) => (
-          <div key={i} className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center gap-4 transition-transform hover:scale-[1.02]">
-            <div className="p-3 bg-rose-50 rounded-xl shrink-0">
-               <div className="w-6 h-6 border-2 border-rose-500 rounded-md flex items-center justify-center font-bold text-rose-500 text-[9px]">DOC</div>
-            </div>
-            <div className="min-w-0">
-              <p className="text-xl font-bold text-slate-800">{stat.value}</p>
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide truncate">
-                {stat.label}
-              </p>
-            </div>
-          </div>
+          <StatCard key={i} {...stat} />
         ))}
       </div>
 
