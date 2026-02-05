@@ -31,8 +31,8 @@ const Timeline: React.FC<TimelineProps> = ({ events }) => {
       {/* Scrollable Container for Mobile */}
       <div className="relative overflow-x-auto pb-4 -mx-2 px-2 no-scrollbar">
         <div className="min-w-[700px] md:min-w-full relative px-6">
-          {/* Progress Track Container */}
-          <div className="absolute top-[38px] left-6 right-6 h-2.5 bg-[#f1f5f9] rounded-full overflow-hidden">
+          {/* Progress Track Container - vertically aligned with dots */}
+          <div className="absolute top-[41px] left-6 right-6 h-2.5 bg-[#f1f5f9] rounded-full overflow-hidden">
             <div 
               className="h-full bg-[#10b981] transition-all duration-700 ease-out rounded-full"
               style={{ width: `${Math.min(progressPercentage, 100)}%` }}
